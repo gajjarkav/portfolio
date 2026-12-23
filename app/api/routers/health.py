@@ -18,7 +18,7 @@ router = APIRouter(
 )
 
 
-@router.get("/health")
+@router.get('/health')
 def health_check(request: Request):
     return templates.TemplateResponse(
         request=request,

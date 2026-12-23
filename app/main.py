@@ -14,7 +14,7 @@ def create_app() -> FastAPI:
         docs_url=settings.DOCS_URL
     )
 
-    app.include_router(api_router, prefix="")
+    app.include_router(api_router)
 
     return app
 

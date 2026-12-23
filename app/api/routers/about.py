@@ -14,7 +14,7 @@ router = APIRouter(
     tags=["about"],
 )
 
-@router.get("/about")
+@router.get('/about')
 def get_index_page(request: Request):
     return templates.TemplateResponse(
         request=request,
