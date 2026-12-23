@@ -1,10 +1,15 @@
-from pathlib import Path
+from ...core.const import get_constants
 
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 
+from ...core.config import get_settings
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+
+settings = get_settings()
+constants = get_constants()
+
+BASE_DIR = constants.BASE_DIR
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 router = APIRouter(
@@ -19,6 +24,9 @@ def health_check(request: Request):
         request=request,
         name="health.html",
         context={
-            "status": "Ok"
+            "status": "Ok",
+            "app_version": settings.APP_VERSION,
+            "app_description": settings.APP_DESCRIPTION,
+            "docs_url": settings.DOCS_URL,
         },
     )

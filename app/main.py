@@ -9,10 +9,12 @@ settings = get_settings()
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        version=settings.APP_VERSION
+        version=settings.APP_VERSION,
+        description=settings.APP_DESCRIPTION,
+        docs_url=settings.DOCS_URL
     )
 
-    app.include_router(api_router, prefix="/api")
+    app.include_router(api_router, prefix="")
 
     return app
 

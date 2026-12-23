@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     )
 
     APP_VERSION: str = Field(default="2.0.1")
+    APP_DESCRIPTION: Optional[str] = Field(None)
+    DOCS_URL: Optional[str] = Field(default="/docs")
 
 
 
