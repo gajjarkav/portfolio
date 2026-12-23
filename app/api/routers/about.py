@@ -1,7 +1,12 @@
 from ...core.const import get_constants
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.templating import Jinja2Templates
+
+from sqlalchemy.orm import Session
+
+from ...core.db.database import get_db
+from ...core.models.user import AboutMe
 
 
 constants = get_constants()
@@ -15,8 +20,13 @@ router = APIRouter(
 )
 
 @router.get('/about')
-def get_index_page(request: Request):
+def get_about_page(request: Request, db: Session = Depends(get_db)):
+    about = db.get(AboutMe, 1)
+
     return templates.TemplateResponse(
         request=request,
-        name="about.html"
+        name="about.html",
+        context={
+            "about": about
+        },
     )

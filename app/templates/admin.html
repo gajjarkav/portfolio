@@ -5,6 +5,33 @@
 </head>
 <body>
     <h1>Welcome, {{ admin.email }}</h1>
-    <p>This is the admin panel.</p>
+    <h2>About page</h2>
+    <form method="post" action="/auth/admin/about">
+        <label for="title">Title</label>
+        <input id="title" name="title" value="{{ about.title if about else '' }}" required>
+
+        <label for="short_bio">Short bio</label>
+        <input id="short_bio" name="short_bio" value="{{ about.short_bio if about else '' }}" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required>{{ about.description if about else '' }}</textarea>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="{{ about.email if about else '' }}" required>
+
+        <label for="alter_email">Alternate email</label>
+        <input id="alter_email" name="alter_email" type="email" value="{{ about.alter_email if about else '' }}">
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" value="{{ about.phone if about else '' }}" required>
+
+        <label for="alter_phone">Alternate phone</label>
+        <input id="alter_phone" name="alter_phone" type="tel" value="{{ about.alter_phone if about else '' }}">
+
+        <label for="location">Location</label>
+        <input id="location" name="location" value="{{ about.location if about else '' }}" required>
+
+        <button type="submit">Save About page</button>
+    </form>
 </body>
 </html>

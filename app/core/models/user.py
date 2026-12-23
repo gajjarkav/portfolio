@@ -20,3 +20,18 @@ class User(Base):
         DateTime,
         default=datetime.utcnow,
     )
+
+class AboutMe(Base):
+
+    __tablename__ = "aboutme"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(255))
+    short_bio: Mapped[str] = mapped_column(String(255))
+    description: Mapped[str] = mapped_column(String(255))
+    email: Mapped[str] = mapped_column(String(255))
+    alter_email: Mapped[str] = mapped_column(String(255))
+    phone: Mapped[str] = mapped_column(String(255))
+    alter_phone: Mapped[str] = mapped_column(String(255))
+    location: Mapped[str] = mapped_column(String(255))
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

@@ -3,9 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucky Portfolio</title>
+    <title>About me | Lucky Portfolio</title>
 </head>
 <body>
-about me
+    <main>
+        {% if about %}
+            <h1>{{ about.title }}</h1>
+            <p>{{ about.short_bio }}</p>
+            <p>{{ about.description }}</p>
+
+            <section aria-labelledby="contact-heading">
+                <h2 id="contact-heading">Contact</h2>
+                <address>
+                    <a href="mailto:{{ about.email }}">{{ about.email }}</a><br>
+                    {% if about.alter_email %}
+                        <a href="mailto:{{ about.alter_email }}">{{ about.alter_email }}</a><br>
+                    {% endif %}
+                    <a href="tel:{{ about.phone }}">{{ about.phone }}</a>
+                    {% if about.alter_phone %}
+                        <br><a href="tel:{{ about.alter_phone }}">{{ about.alter_phone }}</a>
+                    {% endif %}
+                    <br>{{ about.location }}
+                </address>
+            </section>
+            {% if about.updated_at %}
+                <small>Last updated: {{ about.updated_at }}</small>
+            {% endif %}
+        {% else %}
+            <h1>About me</h1>
+            <p>About information is not available yet.</p>
+        {% endif %}
+    </main>
 </body>
 </html>
