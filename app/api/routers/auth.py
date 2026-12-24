@@ -1,6 +1,8 @@
 from datetime import datetime
+from pathlib import Path
+from uuid import uuid4
 
-from fastapi import APIRouter, Request, Depends, Form, HTTPException
+from fastapi import APIRouter, Request, Depends, Form, HTTPException, UploadFile, File
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
@@ -16,6 +18,9 @@ from ...core.dependencies import get_current_admin
 router = APIRouter(prefix='/auth', tags=["auth"])
 constants = get_constants()
 BASE_DIR = constants.BASE_DIR
+
+UPLOAD_DIR = BASE_DIR / "static" / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
@@ -78,7 +83,7 @@ def admin_page(
 
 
 @router.post('/admin/about')
-def update_about(
+async def update_about(
     title: str = Form(...),
     short_bio: str = Form(...),
     description: str = Form(...),
@@ -87,6 +92,12 @@ def update_about(
     phone: str = Form(...),
     alter_phone: str = Form(""),
     location: str = Form(...),
+    image: UploadFile | None = File(None),
+    resume: UploadFile | None = File(None),
+    whatsapp: str = Form(...),
+    github: str = Form(...),
+    instagram: str = Form(...),
+    linkedin: str = Form(...),
     admin=Depends(get_current_admin),
     db: Session = Depends(get_db),
 ):
@@ -103,7 +114,68 @@ def update_about(
     about.phone = phone.strip()
     about.alter_phone = alter_phone.strip()
     about.location = location.strip()
+    about.instagram = instagram.strip()
+    about.linkedin = linkedin.strip()
+    about.whatsapp = whatsapp.strip()
+    about.github = github.strip()
     about.updated_at = datetime.utcnow()
+
+    if image and image.filename:
+        allowed_types = {
+            "image/jpeg": ".jpeg",
+            "image/jpg": ".jpg",
+            "image/png": ".png",
+            "image/webp": ".webp",
+        }
+
+        if image.content_type not in allowed_types:
+            raise HTTPException(
+                status_code=400,
+                detail="only jpg, png, webp images are allowed",
+            )
+
+        extension = allowed_types[image.content_type]
+        filename = f"about-{uuid4().hex}{extension}"
+        file_path = UPLOAD_DIR / filename
+
+        image_bytes = await image.read()
+
+        if len(image_bytes) > 5 * 1024 * 1024:
+            raise HTTPException(
+                status_code=400,
+                detail="image must be smaller than 5 MB",
+            )
+
+        file_path.write_bytes(image_bytes)
+
+        about.img_url = f"/static/uploads/{filename}"
+
+    if resume and resume.filename:
+        allowed_types = {
+                "application/pdf": ".pdf",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx",
+        }
+
+        if resume.content_type not in allowed_types:
+                raise HTTPException(
+                        status_code=400,
+                        detail="only pdf or docx files are allowed",
+                )
+        extension = allowed_types[resume.content_type]
+        filename = f"about-{uuid4().hex}{extension}"
+        file_path = UPLOAD_DIR / filename
+
+        resume_bytes = await resume.read()
+
+        if len(resume_bytes) > 10 * 1024 * 1024:
+            raise HTTPException(
+                status_code=400,
+                detail="file must be smaller than 10 MB"
+            )
+
+        file_path.write_bytes(resume_bytes)
+
+        about.resume_url = f"/static/uploads/{filename}"
 
     db.commit()
 

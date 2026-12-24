@@ -32,3 +32,6 @@ htmlcov/
 Thumbs.db
 
 *.db
+
+# User-uploaded files
+app/static/uploads/

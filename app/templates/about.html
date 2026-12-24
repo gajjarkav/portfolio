@@ -15,16 +15,55 @@
             <section aria-labelledby="contact-heading">
                 <h2 id="contact-heading">Contact</h2>
                 <address>
-                    <a href="mailto:{{ about.email }}">{{ about.email }}</a><br>
+                    Mail: <a href="mailto:{{ about.email }}">{{ about.email }}</a><br>
                     {% if about.alter_email %}
-                        <a href="mailto:{{ about.alter_email }}">{{ about.alter_email }}</a><br>
+                        Mail: <a href="mailto:{{ about.alter_email }}">{{ about.alter_email }}</a><br>
                     {% endif %}
-                    <a href="tel:{{ about.phone }}">{{ about.phone }}</a>
+                    Phone: <a href="tel:{{ about.phone }}">{{ about.phone }}</a>
                     {% if about.alter_phone %}
-                        <br><a href="tel:{{ about.alter_phone }}">{{ about.alter_phone }}</a>
+                        Phone: <br><a href="tel:{{ about.alter_phone }}">{{ about.alter_phone }}</a>
                     {% endif %}
-                    <br>{{ about.location }}
+                    <br>
+                    Location: {{ about.location }}
                 </address>
+                    {% if about and about.img_url %}
+                        <p>My image:</p>
+                        <img 
+                            src="{{ about.img_url }}"
+                            alt="current about image"
+                            width="200"
+                        >
+                    {% endif %}
+                    {% if about and about.resume_url %}
+                        <a
+                            href="{{ about.resume_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View my resume
+                        </a>
+                    <br>
+                    {% endif %}
+                    {% if about.whatsapp %}
+                        Whatsapp: <a href="https://wa.me/{{ about.whatsapp }}" target="_blank" rel="noopener noreferrer">
+                            {{ about.whatsapp }}
+                        </a><br>
+                    {% endif %}
+                    {% if about.linkedin %}
+                        LinkedIn: <a href="https://linkedin.com/in/{{ about.linkedin }}" target="_blank" rel="noopener noreferrer">
+                            {{ about.linkedin }}
+                        </a><br>
+                    {% endif %}
+                    {% if about.instagram %}
+                        Instagram: <a href="https://instagram.com/{{ about.instagram }}" target="_blank" rel="noopener noreferrer">
+                            {{ about.instagram }}
+                        </a><br>
+                    {% endif %}
+                    {% if about.github %}
+                        GitHub: <a href="https://github.com/{{ about.github }}" target="_blank" rel="noopener noreferrer">
+                            {{ about.github }}
+                        </a><br>
+                    {% endif %}
             </section>
             {% if about.updated_at %}
                 <small>Last updated: {{ about.updated_at }}</small>

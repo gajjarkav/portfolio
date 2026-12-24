@@ -6,7 +6,7 @@
 <body>
     <h1>Welcome, {{ admin.email }}</h1>
     <h2>About page</h2>
-    <form method="post" action="/auth/admin/about">
+    <form method="post" action="/auth/admin/about" enctype="multipart/form-data">
         <label for="title">Title</label>
         <input id="title" name="title" value="{{ about.title if about else '' }}" required>
 
@@ -27,6 +27,24 @@
 
         <label for="alter_phone">Alternate phone</label>
         <input id="alter_phone" name="alter_phone" type="tel" value="{{ about.alter_phone if about else '' }}">
+
+        <label for="image">About Image</label>
+        <input id="image" name="image" type="file" accept="image/jpeg,image/jpg,image/png,image/webp">
+
+        <label for="resume">Resume</label>
+        <input id="resume" name="resume" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        
+        <label for="linkedin">LinkedIn</label>
+        <input id="linkedin" name="linkedin" value="{{ about.linkedin if about else '' }}">
+
+        <label for="instagram">Instagram</label>
+        <input id="instagram" name="instagram" value="{{ about.instagram if about else '' }}">
+
+        <label for="github">GitHub</label>
+        <input id="github" name="github" value="{{ about.github if about else '' }}">
+
+        <label for="whatsapp">WhatsApp</label>
+        <input id="whatsapp" name="whatsapp" value="{{ about.whatsapp if about else '' }}">
 
         <label for="location">Location</label>
         <input id="location" name="location" value="{{ about.location if about else '' }}" required>
